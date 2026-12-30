@@ -1,0 +1,241 @@
+\documentclass[11pt]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,tikz}
+\usepackage[expansion=false]{microtype}
+\usepackage[margin=1.08in]{geometry}
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\usepackage{xurl}
+\hypersetup{pdftitle={The last flip in majority dynamics at low density},pdfauthor={Yitzchak Shmalo}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\Z}{\mathbb Z}
+\setlength{\emergencystretch}{2em}
+\title[The last flip at low density]{The last flip in majority dynamics at low density}
+\author{Yitzchak Shmalo}
+\address{Einstein Institute of Mathematics and the Rachel and Selim Benin School of Computer Science and Engineering, The Hebrew University of Jerusalem, Jerusalem, Israel}
+\date{30 December 2026}
+\keywords{Majority dynamics, zero-temperature dynamics, fixation, percolation clusters}
+\subjclass[2020]{Primary 60K35; secondary 82C20}
+\begin{document}
+\begin{abstract}
+In continuous-time majority dynamics on $\Z^d$, $d\ge2$, with ties retained, let $a$ be the initial density of the less frequent colour and let $T$ be the time of the last flip at the origin. For small $a$ we prove that $\PP(T>t)\le e^{-(1-\varepsilon)t}$ for all $t\ge0$, with $\varepsilon=C_da^{1/d}$. Hence the exponential decay rate of $\PP(T>t)$ tends to one as $a\to0$. On the square lattice the error improves to order $a^{3/4}$.
+\end{abstract}
+\maketitle
+
+\section{The result}
+
+\hypertarget{n:S}{}Give every site of $\Z^d$, $d\ge2$, one of two colours, independently, and an independent rate-one Poisson clock. At a ring a site changes colour if at least $d+1$ of its $2d$ nearest neighbours have the other colour. Call the less frequent colour (either one in a tie) the minority colour, let $a\le1/2$ be its initial density, and write $S_t\subset\Z^d$ for the set of sites with that colour at time $t$. \hypertarget{n:T}{}Let $T$ be the supremum of the flip times at the origin, with $T=0$ if it never flips.
+
+Amir and Baldasso~\cite{AB} studied percolation in this model on $\Z^2$; the conjecture that the probability of a flip after time $t$ decays exponentially is stated in~\cite{AB}. Camia, Newman and Sidoravicius~\cite{CNS} had proved stretched-exponential bounds on the hexagonal lattice at densities not too close to $1/2$, and \cite[Section~1]{AB} remarks that the argument applies to $\Z^2$. An exponential bound at every density different from $1/2$ on $\Z^2$ is proved in \cite{tails}, with constants that are not explicit. In the other direction \cite{paths} constructs initial configurations which give
+\begin{equation}\label{eq:lower2}
+ \PP(T>t)\ge c(a)\,e^{-(1-2a(1-a)^2)t},\qquad c(a)>0 .
+\end{equation}
+For zero-temperature Ising dynamics, where a tie is decided by a fair coin, fixation at low density in every dimension $d\ge2$ was proved with a stretched-exponential time tail by Fontes, Schonmann and Sidoravicius~\cite{FSS}; see also Morris~\cite{M}, who proved that the fixation threshold tends to $1/2$ as $d$ grows.
+
+\hypertarget{n:N}{}We prove that the rate in this exponential bound can be taken close to one when the minority colour is rare, in every dimension $d\ge2$, with explicit constants. A single minority site whose neighbours never change flips at its first ring, so no rate above one is possible.
+
+Put $N=3^d-1$.
+
+\begin{theorem}\label{thm:main}
+Let $d\ge2$, $0<a\le 1/(2N^2)$ and $\varepsilon=(2N^2a)^{1/d}$. Then for every $t\ge0$
+\[
+     \PP(T>t)\le e^{-(1-\varepsilon)t}.
+\]
+\end{theorem}
+
+\begin{theorem}\label{thm:square}
+Let $d=2$, $0<a\le1/512$ and $\varepsilon=\tfrac12(512a)^{3/4}$. Then for every $t\ge0$
+\[
+     \PP(T>t)\le e^{-(1-\varepsilon)t}.
+\]
+\end{theorem}
+
+In words, at low density the chance that the origin is still going to flip at time $t$ is at most a constant times $e^{-(1-\varepsilon)t}$, and $\varepsilon$ is small with $a$.
+
+\begin{corollary}\label{cor:rate}
+For every $d\ge2$,
+\[
+ \lim_{a\to0}\ \liminf_{t\to\infty}\frac{-\log\PP(T>t)}{t}
+ =\lim_{a\to0}\ \limsup_{t\to\infty}\frac{-\log\PP(T>t)}{t}=1 .
+\]
+For $d=2$ and $0<a\le1/512$,
+\[
+ 1-\tfrac12(512a)^{3/4}\le\liminf_{t\to\infty}\frac{-\log\PP(T>t)}{t}
+ \le\limsup_{t\to\infty}\frac{-\log\PP(T>t)}{t}\le 1-2a(1-a)^2 .
+\]
+\end{corollary}
+
+The proof rests on a property of the clusters of the minority colour for the neighbourhood of sup norm one: two such clusters never meet, and each evolves as if the other were absent (Lemma~\ref{lem:split}). This is a coarser form of the labelling of sites by initial clusters used in \cite{threshold}. It reduces the problem to the dynamics started from one finite set of $m$ sites, which fixes after at most $dm$ flips, weighted by the probability $a^m$ that the set is initially present. No percolation threshold enters. The symbols are listed in Appendix~\ref{app:notation}.
+
+\section{Clusters that do not interact}
+
+Throughout, $e_1,\dots,e_d$ are the unit vectors of $\Z^d$.
+
+\hypertarget{n:star}{}Call a set \emph{star-connected} if it is connected for the adjacency $0<\|x-y\|_\infty\le1$, in which every site has $N$ neighbours. The number of star-connected sets of $m$ sites containing a given site is at most $N^{2(m-1)}$, since a spanning tree of such a set can be traversed from that site in $2(m-1)$ steps. \hypertarget{n:A}{}For a finite set $A\subset\Z^d$ let $A_t$ be the dynamics started from minority set $A$ with the same clocks.
+
+A site outside a box $\prod_i[\alpha_i,\beta_i]$ has at most one neighbour in the box. Hence $A_t$ stays in the smallest box containing $A$, and the process $A_t$ takes values in a finite set. Each site of the cube $\{0,1\}^d$ has $d$ neighbours in the cube. Hence, if $A$ does not meet this cube, no site of the cube ever belongs to $A_t$.
+
+\begin{lemma}\label{lem:split}
+Let $a\le1/(2N^2)$ and let $A^1,A^2,\dots$ be the star-components of $S_0$. Almost surely all of them are finite, $\|x-y\|_\infty\ge2$ whenever $x\in A^i_t$, $y\in A^j_t$ and $i\ne j$, and $S_t=\bigcup_iA^i_t$ for all $t\ge0$.
+\end{lemma}
+
+\begin{proof}
+The probability that the component of a site $y$ has at least $m$ sites is at most $N^{2(m-1)}a^m\le 2^{-m}$. A box spanned by the component of $y$ can contain $x$ only if the component has more than $\|x-y\|_\infty/2$ sites. By the Borel--Cantelli lemma the components are finite and each site lies in the boxes of only finitely many of them.
+
+Fix $i\ne j$. The separation holds at time zero, and only finitely many rings affect the pair in a bounded time interval, so we may induct over them. Removing a site preserves the separation. Suppose that $x$ is added to $A^i$ at a ring. Then at least $d+1$ neighbours of $x$ are in $A^i$. Let $\|w-x\|_\infty\le1$. A neighbour $x+\sigma e_k$, $\sigma=\pm1$, is at sup distance more than one from $w$ only if $w_k-x_k=-\sigma$, which excludes at most $d$ of the $2d$ neighbours. So some neighbour of $x$ in $A^i$ is within sup distance one of $w$, and therefore $w\notin A^j$. The separation persists. In particular $x$ and its neighbours are outside $A^j$, so $A^j$ does not change at this ring.
+
+Let $U_t=\bigcup_iA^i_t$, and consider a ring at $x$. If $x\in A^i_t$, then all neighbours of $x$ in $U_t$ belong to $A^i_t$, so $x$ leaves $U$ exactly when it leaves $A^i$, and no other $A^j$ changes. Suppose $x\notin U_t$. Any two neighbours of $x$ which are not opposite are at sup distance one, and therefore belong to the same $A^i_t$ if both lie in $U_t$. If $x$ has at least $d+1\ge3$ neighbours in $U_t$, two opposite ones among them are both joined in this way to a third, so all of them belong to one $A^i_t$, and $x$ is added to $A^i$. If $x$ has at most $d$ neighbours in $U_t$, no $A^i$ changes. Thus $U_t$ follows the majority rule from $S_0$. The graphical construction of the dynamics is almost surely unique, since the colour of a site at time $t$ depends on finitely many clocks, so $U_t=S_t$.
+\end{proof}
+
+\hypertarget{n:tau}{}Let $\tau_A$ be the first time at which no site can flip in $A_t$. If the origin flips at a time later than $t$, the flip changes one of the sets $A^i$ of Lemma~\ref{lem:split}. That set meets $\{0,1\}^d$ and has $\tau_{A^i}>t$. The event that a finite set $A$ lies in $S_0$ has probability $a^{|A|}$ and is independent of the clocks, which determine $\tau_A$. Consequently
+\begin{equation}\label{eq:union}
+   \PP(T>t)\le\sum_{A}a^{|A|}\,\PP(\tau_A>t),
+\end{equation}
+the sum being over finite star-connected sets $A$ which meet $\{0,1\}^d$.
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+\hypertarget{n:E}{}Let $E(A)$ be the number of lattice edges with exactly one end in $A$. A site which can flip has at least $d+1$ neighbours of the other state, so a flip lowers $E$ by at least two. As $E(A)\le 2d|A|$, the process $A_t$ makes at most $d|A|$ flips. Before $\tau_A$ some site can flip, so conditionally on the past the waiting time for the next flip is stochastically at most an exponential time of rate one. Hence $\tau_A$ is stochastically at most a sum of $d|A|$ independent such times, and, since $0<\varepsilon\le1$,
+\[
+      \PP(\tau_A>t)\le\varepsilon^{-d|A|}e^{-(1-\varepsilon)t}.
+\]
+There are at most $2^dN^{2(m-1)}$ sets of $m$ sites in \eqref{eq:union}, and $N^2a\varepsilon^{-d}=1/2$. Summing over $m\ge1$ bounds $\PP(T>t)$ by $2^dN^{-2}e^{-(1-\varepsilon)t}$, and $2^d<N^2$.
+\end{proof}
+
+\section{The square lattice}
+
+On the square lattice the count of flips can be replaced by a weighted count of minority sites, which charges only the flips made while no other site can flip. Here $d=2$. \hypertarget{n:Q}{}Define
+\[
+ q(0)=\tfrac43,\quad q(1)=\tfrac76,\quad q(2)=1,\quad q(3)=\tfrac12,\quad q(4)=0,
+ \qquad Q(A)=\sum_{x\in A}q\bigl(\deg_A x\bigr),
+\]
+where $\deg_Ax$ is the number of nearest neighbours of $x$ in $A$. \hypertarget{n:F}{}Call $A$ \emph{stable} if no site can flip, and write $A^x$ for the set obtained by changing the state of $x$.
+
+The weights are chosen so that $Q$ never increases, although the number of minority sites may. Figure~\ref{fig:tee} shows the extreme case. Three sites around an empty site $x$ have no nearest neighbour in $A$, so $Q(A)=3q(0)=4$. The site $x$ can be added. Afterwards the three sites have one neighbour each and $x$ has three, so $Q(A^x)=3q(1)+q(3)=4$.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=0.55]
+\foreach \s in {0,6} {
+  \draw[gray!50] (\s-1.5,-0.5) grid (\s+1.5,1.5);
+  \fill (\s-1,0) circle (0.22);
+  \fill (\s+1,0) circle (0.22);
+  \fill (\s,1) circle (0.22);
+}
+\draw (0,0) circle (0.22);
+\node[below] at (0,-0.6) {$A$, with $x$ empty};
+\fill (6,0) circle (0.22);
+\draw[thick] (5,0)--(7,0) (6,0)--(6,1);
+\node[below] at (6,-0.6) {$A^x$};
+\draw[->,thick] (2,0.5)--(4,0.5);
+\end{tikzpicture}
+\caption{A flip which adds a minority site and leaves $Q$ equal to $4$.}
+\label{fig:tee}
+\end{figure}
+
+\begin{lemma}\label{lem:flip}
+Let $A\subset\Z^2$ be finite and let $x$ be a site which can flip. Then $Q(A^x)\le Q(A)$. If $x$ is the only site which can flip and $A^x$ is not stable, then $Q(A^x)\le Q(A)-1$.
+\end{lemma}
+
+\begin{proof}
+Suppose first that $x$ is added, so that it has $k\in\{3,4\}$ neighbours in $A$. Each such neighbour $y$ has $\deg_Ay\le3$ and its degree goes up by one. Every difference $q(n)-q(n+1)$, $0\le n\le 3$, is at least $1/6$, so $Q(A^x)-Q(A)\le q(k)-k/6\le0$. If $x$ is the only site which can flip, no site of $A$ has degree below two. The relevant differences are then equal to $1/2$, and $Q(A^x)-Q(A)=q(k)-k/2\le-1$.
+
+Suppose now that $x$ is removed, so that $\deg_Ax\le1$. If $x$ has no neighbour in $A$, then $Q$ drops by $4/3$. If it has one neighbour $p$ and $n=\deg_Ap$, the change is $-\tfrac76+q(n-1)-q(n)$, which is $-1$ for $n\in\{1,2\}$ and $-2/3$ for $n\in\{3,4\}$. It remains to treat the case in which $x$ is the only site which can flip and $n\ge3$. Removing $x$ creates no site with three neighbours in the set, and the only site of $A\setminus\{x\}$ which loses a neighbour is $p$, which keeps at least two. The site $x$ now has one neighbour in the set. Hence $A^x$ is stable.
+\end{proof}
+
+The value $q(0)=4/3$ cannot be lowered. Let $q(0),\dots,q(4)\ge0$ be any degree weights for which both inequalities of Lemma~\ref{lem:flip} hold, and apply them to four flips. Removing $(0,3)$ from $\{(0,0),(0,1),(0,2),(0,3),(1,0),(1,1)\}$ gives $q(2)\ge1$. Adding $(1,2)$ to
+\[
+\{(0,0),(0,1),(0,3),(0,4),(1,0),(1,1),(1,3),(1,4),(2,1),(2,2),(2,3),(3,1),(3,2)\}
+\]
+gives $2q(3)\ge1+3q(4)\ge1$. In both cases the flipped site is the only one which can flip, and the new set is not stable. Adding $(0,1)$ to $\{(0,0),(0,2),(0,3),(1,0),(1,1)\}$ gives $3q(1)\ge3q(2)+q(3)$, and the flip of Figure~\ref{fig:tee} gives $3q(0)\ge3q(1)+q(3)$. Hence $q(1)\ge7/6$ and $q(0)\ge4/3$.
+
+\begin{lemma}\label{lem:drift}
+For every finite $A\subset\Z^2$, $0<\varepsilon\le1/2$ and $t\ge0$,
+\[
+   \PP(\tau_A>t)\le 2^{E(A)/2}(2\varepsilon)^{-Q(A)}e^{-(1-\varepsilon)t}.
+\]
+\end{lemma}
+
+\begin{proof}
+\hypertarget{n:f}{}Set $f(B)=1$ for stable $B$ and $f(B)=2^{E(B)/2}(2\varepsilon)^{-Q(B)}$ otherwise. A set which is not stable is nonempty. It has $E(B)\ge4$, and $Q(B)\ge1$ because its largest site in lexicographic order has at most two neighbours in $B$. Hence $f(B)\ge 2/\varepsilon$, and $f\ge1$ everywhere. We show that
+\begin{equation}\label{eq:drift}
+   \sum_{x\ \text{can flip in}\ B}\bigl(f(B^x)-f(B)\bigr)\le-(1-\varepsilon)f(B)
+\end{equation}
+when $B$ is not stable. If $B^x$ is stable then $f(B^x)=1\le\varepsilon f(B)/2$. If $B^x$ is not stable, then $E(B^x)\le E(B)-2$ and $Q(B^x)\le Q(B)$ by Lemma~\ref{lem:flip}, so $f(B^x)\le f(B)/2$. When at least two sites can flip, every term in \eqref{eq:drift} is therefore at most $-f(B)/2$. When only one site $x$ can flip and $B^x$ is not stable, Lemma~\ref{lem:flip} gives $f(B^x)\le\tfrac12(2\varepsilon)f(B)=\varepsilon f(B)$. This proves \eqref{eq:drift}. Consequently $e^{(1-\varepsilon)(t\wedge\tau_A)}f(A_{t\wedge\tau_A})$ is a supermartingale, and $f\ge1$ gives the lemma.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:square}]
+For $|A|=m$ we have $E(A)\le4m$ and $Q(A)\le4m/3$, and $2\varepsilon=(512a)^{3/4}\le1$. Lemma~\ref{lem:drift} gives
+\[
+  a^m\,\PP(\tau_A>t)\le \Bigl(\frac{4a}{512a}\Bigr)^{m}e^{-(1-\varepsilon)t}
+  =128^{-m}e^{-(1-\varepsilon)t}.
+\]
+There are at most $4\cdot 64^{m-1}$ sets of $m$ sites in \eqref{eq:union}. The sum over $m\ge1$ of $4\cdot64^{m-1}128^{-m}$ equals $1/16$.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:rate}]
+By Theorems~\ref{thm:main} and~\ref{thm:square} and \eqref{eq:lower2} it remains to show that the upper limit is at most one for $d\ge3$. Let the origin have the minority colour and, for each of its neighbours $u=\sigma e_k$, give the other colour to the cube of side two, with $2^d$ sites, which contains $u$ and lies on the side of $u$ away from the origin, namely $u+\prod_i I_i$ with $I_k=\{0,\sigma\}$ and $I_i=\{0,1\}$ for $i\ne k$. Each site of such a cube has $d$ neighbours in it, so the cube never changes. The origin therefore flips exactly once, at its first ring. These are finitely many prescribed colours, so $\PP(T>t)\ge c(a,d)e^{-t}$ with $c(a,d)>0$.
+\end{proof}
+
+\section*{Open problems}
+
+\begin{enumerate}
+\item In Corollary~\ref{cor:rate}, is $1-\liminf(-t^{-1}\log\PP(T>t))$ of order $a$ on the square lattice? The exponent $3/4=1/q(0)$ comes from sites with no nearest neighbour in their cluster, to which the proof of Lemma~\ref{lem:flip} gives weight $4/3$. Nonnegative degree weights cannot give them less, as shown after the proof of Lemma~\ref{lem:flip}. A bound which looks further than the degree of a site is needed.
+\item If it is of order $a$, what is the constant? The configurations behind \eqref{eq:lower2} follow paths which turn only two ways. More choices of path would raise the constant $2$, but the argument of \cite{paths} separates paths by the level of a site and does not apply to paths which turn back.
+\item Does $-t^{-1}\log\PP(T>t)$ have a limit for small $a$? The upper bound here is a sum over all clusters and the lower bound uses particular ones, and neither compares the probabilities at two different times.
+\item What is the decay rate when $a$ is not small? The sum in \eqref{eq:union} converges only for small $a$, and once a star-component of the minority colour is infinite it can no longer be treated as a finite set.
+\item In dimension $d\ge3$, can $a^{1/d}$ in Theorem~\ref{thm:main} be replaced by a larger power of $a$? The proof bounds the time to stability by the total number of flips, which is at most $d|A|$, as if only one site could flip at every step.
+\end{enumerate}
+
+\section*{Acknowledgments and funding}
+The question is the conjecture stated in~\cite{AB}. This work is part of the research program using Math Brain~\cite{Brain} and the Brain framework~\cite{Framework}. The program received support from the European Research Council under the European Union's Horizon Europe research and innovation program (grant agreement No.~101041711), Convex Nexus Capital, the Israel Science Foundation (grant 4101/25), and Axia through the BRAG Research Partnership. Google Cloud provided computational resources to the program through its education credits program (credit 530550103).
+
+\section*{Competing interests}
+The author holds equity in Convex Nexus Capital and has a management role there. The company is listed in the funding declaration above.
+
+\section*{Declaration of generative AI use}
+Under the author's direction, Anthropic's Claude developed the arguments, wrote and ran the finite checks and drafted the manuscript. The conjecture of exponential decay is the one stated in~\cite{AB}, and the lower bound \eqref{eq:lower2} is taken from \cite{paths}. The author directed the work and is responsible for the content of the paper and for decisions concerning its dissemination. The manuscript has not been externally peer reviewed.
+
+\section*{Data availability}
+The program \texttt{check\_rate.py}, at \url{https://github.com/yspennstate/majority-dynamics-low-density-last-flip}, tests Lemma~\ref{lem:flip} and the inequality \eqref{eq:drift} on finite sets, the union rule of Lemma~\ref{lem:split} on random runs in boxes, and the four flips which bound $q(0)$ from below. The proofs do not rely on these tests. No external data set is used.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{AB}
+G.~Amir and R.~Baldasso, \emph{Percolation in majority dynamics}, Electron. J. Probab. \textbf{25} (2020), paper 13, 1--18. \href{https://arxiv.org/abs/1902.03349}{arXiv:1902.03349}.
+\bibitem{CNS}
+F.~Camia, C.~M.~Newman and V.~Sidoravicius, \emph{Approach to fixation for zero-temperature stochastic Ising models on the hexagonal lattice}, in \emph{In and Out of Equilibrium}, Birkh\"auser, Boston, 2002, 163--183. \href{https://doi.org/10.1007/978-1-4612-0063-5_6}{doi:10.1007/978-1-4612-0063-5\_6}.
+\bibitem{FSS}
+L.~R.~Fontes, R.~H.~Schonmann and V.~Sidoravicius, \emph{Stretched exponential fixation in stochastic Ising models at zero temperature}, Comm. Math. Phys. \textbf{228} (2002), 495--518. \href{https://doi.org/10.1007/s002200200658}{doi:10.1007/s002200200658}.
+\bibitem{M}
+R.~Morris, \emph{Zero-temperature Glauber dynamics on $\mathbb Z^d$}, Probab. Theory Related Fields \textbf{149} (2011), 417--434. \href{https://arxiv.org/abs/0809.0353}{arXiv:0809.0353}.
+\bibitem{tails}
+Y.~Shmalo, \emph{Exponential tails for clusters and fixation in square-lattice majority dynamics}, preprint, 29 December 2026. \url{https://github.com/yspennstate/majority-dynamics-exponential-tails/tree/b307fa5}.
+\bibitem{paths}
+Y.~Shmalo, \emph{Protected paths and the last flip in square-lattice majority dynamics}, preprint, 29 December 2026. \url{https://github.com/yspennstate/majority-dynamics-protected-paths/tree/60a3377}.
+\bibitem{threshold}
+Y.~Shmalo, \emph{Equality of the finite-time and limiting percolation thresholds in square-lattice majority dynamics}, preprint, 28 December 2026. \href{https://doi.org/10.5281/zenodo.25708199}{doi:10.5281/zenodo.25708199}.
+\bibitem{Brain}
+Y.~Shmalo, \emph{Math Brain: shared, auditable memory for multi-agent mathematical research}, 2026. \href{https://doi.org/10.5281/zenodo.24156239}{doi:10.5281/zenodo.24156239}.
+\bibitem{Framework}
+Y.~Shmalo, \emph{Brain Framework}, 2026. \url{https://github.com/yspennstate/brain-framework-public}.
+\end{thebibliography}
+
+\appendix
+\section{Notation}\label{app:notation}
+\noindent\begin{tabular}{@{}p{.17\linewidth}p{.57\linewidth}p{.2\linewidth}@{}}
+Symbol & Meaning & First appears\\
+\hline
+\hyperlink{n:S}{$a$, $S_t$} & Initial density and set of sites of the minority colour. & Section 1\\
+\hyperlink{n:T}{$T$} & Time of the last flip at the origin. & Section 1\\
+\hyperlink{n:N}{$N$} & $3^d-1$. & Section 1\\
+\hyperlink{n:star}{star-connected} & Connected for sup distance one. & Section 2\\
+\hyperlink{n:A}{$A_t$} & Dynamics started from the finite set $A$. & Section 2\\
+\hyperlink{n:tau}{$\tau_A$} & Time at which $A_t$ becomes stable. & Section 2\\
+\hyperlink{n:E}{$E(A)$} & Number of lattice edges with one end in $A$. & Section 2\\
+\hyperlink{n:Q}{$q$, $Q(A)$} & Degree weights and their sum over $A$. & Section 3\\
+\hyperlink{n:F}{$A^x$} & $A$ with the state of $x$ changed. & Section 3\\
+\hyperlink{n:f}{$f$} & Function in the proof of Lemma~\ref{lem:drift}. & Section 3
+\end{tabular}
+\end{document}
