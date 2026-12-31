@@ -96,7 +96,7 @@ Let $U_t=\bigcup_iA^i_t$, and consider a ring at $x$. If $x\in A^i_t$, then all 
 the sum being over finite star-connected sets $A$ which meet $\{0,1\}^d$.
 
 \begin{proof}[Proof of Theorem~\ref{thm:main}]
-\hypertarget{n:E}{}Let $E(A)$ be the number of lattice edges with exactly one end in $A$. A site which can flip has at least $d+1$ neighbours of the other state, so a flip lowers $E$ by at least two. As $E(A)\le 2d|A|$, the process $A_t$ makes at most $d|A|$ flips. Before $\tau_A$ some site can flip, so conditionally on the past the waiting time for the next flip is stochastically at most an exponential time of rate one. Hence $\tau_A$ is stochastically at most a sum of $d|A|$ independent such times, and, since $0<\varepsilon\le1$,
+\hypertarget{n:E}{}Let $E(A)$ be the number of lattice edges with exactly one end in $A$. A site which can flip has at least $d+1$ neighbours of the other colour, so a flip lowers $E$ by at least two. As $E(A)\le 2d|A|$, the process $A_t$ makes at most $d|A|$ flips. Before $\tau_A$ some site can flip, so conditionally on the past the waiting time for the next flip is stochastically at most an exponential time of rate one. Hence $\tau_A$ is stochastically at most a sum of $d|A|$ independent such times, and, since $0<\varepsilon\le1$,
 \[
       \PP(\tau_A>t)\le\varepsilon^{-d|A|}e^{-(1-\varepsilon)t}.
 \]
@@ -110,7 +110,7 @@ On the square lattice the count of flips can be replaced by a weighted count of 
  q(0)=\tfrac43,\quad q(1)=\tfrac76,\quad q(2)=1,\quad q(3)=\tfrac12,\quad q(4)=0,
  \qquad Q(A)=\sum_{x\in A}q\bigl(\deg_A x\bigr),
 \]
-where $\deg_Ax$ is the number of nearest neighbours of $x$ in $A$. \hypertarget{n:F}{}Call $A$ \emph{stable} if no site can flip, and write $A^x$ for the set obtained by changing the state of $x$.
+where $\deg_Ax$ is the number of nearest neighbours of $x$ in $A$. \hypertarget{n:F}{}Call $A$ \emph{stable} if no site can flip, and write $A^x$ for the set obtained by changing the colour of $x$.
 
 The weights are chosen so that $Q$ never increases, although the number of minority sites may. Figure~\ref{fig:tee} shows the extreme case. Three sites around an empty site $x$ have no nearest neighbour in $A$, so $Q(A)=3q(0)=4$. The site $x$ can be added. Afterwards the three sites have one neighbour each and $x$ has three, so $Q(A^x)=3q(1)+q(3)=4$.
 
@@ -144,7 +144,7 @@ Suppose first that $x$ is added, so that it has $k\in\{3,4\}$ neighbours in $A$.
 Suppose now that $x$ is removed, so that $\deg_Ax\le1$. If $x$ has no neighbour in $A$, then $Q$ drops by $4/3$. If it has one neighbour $p$ and $n=\deg_Ap$, the change is $-\tfrac76+q(n-1)-q(n)$, which is $-1$ for $n\in\{1,2\}$ and $-2/3$ for $n\in\{3,4\}$. It remains to treat the case in which $x$ is the only site which can flip and $n\ge3$. Removing $x$ creates no site with three neighbours in the set, and the only site of $A\setminus\{x\}$ which loses a neighbour is $p$, which keeps at least two. The site $x$ now has one neighbour in the set. Hence $A^x$ is stable.
 \end{proof}
 
-The value $q(0)=4/3$ cannot be lowered. Let $q(0),\dots,q(4)\ge0$ be any degree weights for which both inequalities of Lemma~\ref{lem:flip} hold, and apply them to four flips. Removing $(0,3)$ from $\{(0,0),(0,1),(0,2),(0,3),(1,0),(1,1)\}$ gives $q(2)\ge1$. Adding $(1,2)$ to
+Among nonnegative degree weights the value $q(0)=4/3$ is the least possible. Let $q(0),\dots,q(4)\ge0$ be any degree weights for which both inequalities of Lemma~\ref{lem:flip} hold, and apply them to four flips. Removing $(0,3)$ from $\{(0,0),(0,1),(0,2),(0,3),(1,0),(1,1)\}$ gives $q(2)\ge1$. Adding $(1,2)$ to
 \[
 \{(0,0),(0,1),(0,3),(0,4),(1,0),(1,1),(1,3),(1,4),(2,1),(2,2),(2,3),(3,1),(3,2)\}
 \]
@@ -181,7 +181,7 @@ By Theorems~\ref{thm:main} and~\ref{thm:square} and \eqref{eq:lower2} it remains
 \section*{Open problems}
 
 \begin{enumerate}
-\item In Corollary~\ref{cor:rate}, is $1-\liminf(-t^{-1}\log\PP(T>t))$ of order $a$ on the square lattice? The exponent $3/4=1/q(0)$ comes from sites with no nearest neighbour in their cluster, to which the proof of Lemma~\ref{lem:flip} gives weight $4/3$. Nonnegative degree weights cannot give them less, as shown after the proof of Lemma~\ref{lem:flip}. A bound which looks further than the degree of a site is needed.
+\item In Corollary~\ref{cor:rate}, is $1-\liminf(-t^{-1}\log\PP(T>t))$ of order $a$ on the square lattice? The exponent $3/4=1/q(0)$ comes from sites with no nearest neighbour in their cluster, to which the proof of Lemma~\ref{lem:flip} gives weight $4/3$. Nonnegative degree weights cannot give them less, as shown after the proof of Lemma~\ref{lem:flip}. Going below $4/3$ needs either weights of both signs, for which the proof of Lemma~\ref{lem:drift} fails as written since it uses $Q(B)\ge1$, or a bound which looks further than the degree of a site.
 \item If it is of order $a$, what is the constant? The configurations behind \eqref{eq:lower2} follow paths which turn only two ways. More choices of path would raise the constant $2$, but the argument of \cite{paths} separates paths by the level of a site and does not apply to paths which turn back.
 \item Does $-t^{-1}\log\PP(T>t)$ have a limit for small $a$? The upper bound here is a sum over all clusters and the lower bound uses particular ones, and neither compares the probabilities at two different times.
 \item What is the decay rate when $a$ is not small? The sum in \eqref{eq:union} converges only for small $a$, and once a star-component of the minority colour is infinite it can no longer be treated as a finite set.
@@ -195,7 +195,7 @@ The question is the conjecture stated in~\cite{AB}. This work is part of the res
 The author holds equity in Convex Nexus Capital and has a management role there. The company is listed in the funding declaration above.
 
 \section*{Declaration of generative AI use}
-Under the author's direction, Anthropic's Claude developed the arguments, wrote and ran the finite checks and drafted the manuscript. The conjecture of exponential decay is the one stated in~\cite{AB}, and the lower bound \eqref{eq:lower2} is taken from \cite{paths}. The author directed the work and is responsible for the content of the paper and for decisions concerning its dissemination. The manuscript has not been externally peer reviewed.
+Under the author's direction, Anthropic's Claude developed the arguments, wrote and ran the finite checks and drafted the manuscript. The conjecture of exponential decay is the one stated by Amir and Baldasso~\cite{AB}, Lemma~\ref{lem:split} is a coarser form of the labelling of sites in~\cite{threshold}, and the lower bound \eqref{eq:lower2} is taken from~\cite{paths}. The author directed the work and is responsible for the content of the paper and for decisions concerning its dissemination. The manuscript has not been externally peer reviewed.
 
 \section*{Data availability}
 The program \texttt{check\_rate.py}, at \url{https://github.com/yspennstate/majority-dynamics-low-density-last-flip}, tests Lemma~\ref{lem:flip} and the inequality \eqref{eq:drift} on finite sets, the union rule of Lemma~\ref{lem:split} on random runs in boxes, and the four flips which bound $q(0)$ from below. The proofs do not rely on these tests. No external data set is used.
@@ -235,7 +235,7 @@ Symbol & Meaning & First appears\\
 \hyperlink{n:tau}{$\tau_A$} & Time at which $A_t$ becomes stable. & Section 2\\
 \hyperlink{n:E}{$E(A)$} & Number of lattice edges with one end in $A$. & Section 2\\
 \hyperlink{n:Q}{$q$, $Q(A)$} & Degree weights and their sum over $A$. & Section 3\\
-\hyperlink{n:F}{$A^x$} & $A$ with the state of $x$ changed. & Section 3\\
+\hyperlink{n:F}{$A^x$} & $A$ with the colour of $x$ changed. & Section 3\\
 \hyperlink{n:f}{$f$} & Function in the proof of Lemma~\ref{lem:drift}. & Section 3
 \end{tabular}
 \end{document}
